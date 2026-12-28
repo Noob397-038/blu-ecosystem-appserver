@@ -1,0 +1,38 @@
+[Unit]
+Description=Blu App Server (the App Library's catalogue for Blu AOS, port 8480)
+Documentation=https://github.com/Noob397-038/blu-ecosystem-appserver
+After=network.target
+
+[Service]
+Type=simple
+User=blu
+Group=blu
+WorkingDirectory=/opt/blu-appserver
+ExecStart=/usr/bin/python3 -s -m blu_appserver serve --root /srv/blu-apps --port 8480 --name "OceanBlu office"
+Restart=on-failure
+RestartSec=3
+UMask=0022
+
+# It reads /srv/blu-apps and writes only published.json there; nothing else of the computer is its business.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/blu-apps
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
